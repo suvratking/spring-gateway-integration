@@ -1,6 +1,6 @@
 logging:
   level:
-    root: DEBUG
+    root: INFO
 
 spring:
   application:
@@ -12,6 +12,7 @@ spring:
           uri: http://localhost:8081
           filters:
             - StripPrefix=2
+            - AuthenticationFilter
           predicates:
             - Path=/api/auth-service/**
 #            - GoldenCustomer=true
