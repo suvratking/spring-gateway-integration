@@ -8,13 +8,20 @@ spring:
   cloud:
     gateway:
       routes:
-        - id: golden_route
+        - id: auth_service
           uri: http://localhost:8081
           filters:
             - StripPrefix=2
             - AuthenticationFilter
           predicates:
             - Path=/api/auth-service/**
+        - id: todo-service
+          uri: http://localhost:8082
+          filters:
+            - StripPrefix=2
+            - AuthenticationFilter
+          predicates:
+            - Path=/api/todo-service/**
 #            - GoldenCustomer=true
 #        - id: common_route
 #          uri: http://localhost:8082
@@ -33,3 +40,9 @@ eureka:
 
 server:
   port: 8456
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
